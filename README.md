@@ -12,6 +12,7 @@ ou acesse a __[demo](https://www.sistemamapos.esy.es/mapos)__.
 2. Extraia o pacote e copie para seu webserver.
 3. Configure sua URL no arquivo `config.php` alterando a base_url. 
 4. Crie o banco de dados e execute o arquivo `banco.sql` para criar as tabelas.
+   Em seguida, execute `updates/create_gabinete_virtual_schema.sql` para criar as tabelas complementares do GabFlow.
 5. Configure os dados de acesso ao banco de dados no arquivo `database.php`.
 6. Acesse sua URL e coloque os dados de acesso: `admin@admin.com` e `123456`.
 
@@ -33,6 +34,30 @@ ou acesse a __[demo](https://www.sistemamapos.esy.es/mapos)__.
 ### Requerimentos
 * PHP >= 5.4.0
 * MySQL
+
+### Testes de aceitação
+
+Execute a suíte contratual com PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests/acceptance/run.ps1
+```
+
+### Execucao com Docker
+
+Com o Docker Desktop em execucao, suba a aplicacao e o banco:
+
+```powershell
+docker compose up -d --build
+```
+
+Acesse:
+
+- URL: `http://localhost:8080/index.php/gabinetevirtual`
+- Usuario: `admin@admin.com`
+- Senha: `123456`
+
+O banco MariaDB e inicializado com `banco.sql`, `updates/create_gabinete_virtual_schema.sql` e os dados de desenvolvimento em `docker/mysql-init/03-dev-data.sql`.
 
 ### Contribuidores
 * [Ramon Silva](https://github.com/RamonSilva20) - Criador

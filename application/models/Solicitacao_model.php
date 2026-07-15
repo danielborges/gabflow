@@ -239,13 +239,74 @@ class Solicitacao_model extends CI_Model {
     public function getTramitacoes($id_solicitacao) {
         $this->db->from('solicitacao_tramitacao as st');
         $this->db->join('situacao_solicitacao as ss', 'st.id_situacao = ss.id');
+        $this->db->join('situacao_solicitacao as origem', 'st.id_situacao_origem = origem.id', 'left');
+        $this->db->join('usuarios as u', 'st.id_usuario = u.idUsuarios', 'left');
+        $this->db->join('usuarios as resp', 'st.id_usuario_responsavel = resp.idUsuarios', 'left');
         $this->db->where('id_solicitacao',$id_solicitacao);
-        $this->db->select('ss.descricao, st.*');
+        $this->db->select('ss.descricao, origem.descricao as descricao_origem, u.nome as nome_usuario, resp.nome as nome_usuario_responsavel, st.*');
         $this->db->order_by('st.data','asc');
         $query = $this->db->get();
         $result = $query->result();
         return $result;        
     }    
+
+    public function countTransicoesWorkflow() {
+        if (!$this->db->table_exists('solicitacao_workflow_transicao')) {
+            return 0;
+        }
+
+        $this->db->where('ativo', 1);
+        return $this->db->count_all_results('solicitacao_workflow_transicao');
+    }
+
+    public function getTransicaoWorkflow($idSituacaoOrigem, $idSituacaoDestino, $idPermissao = null) {
+        if (!$idSituacaoDestino || !$this->db->table_exists('solicitacao_workflow_transicao')) {
+            return null;
+        }
+
+        if ($this->countTransicoesWorkflow() == 0) {
+            return null;
+        }
+
+        $idSituacaoOrigem = (int) $idSituacaoOrigem;
+        $idSituacaoDestino = (int) $idSituacaoDestino;
+        $idPermissao = (int) $idPermissao;
+
+        $this->db->from('solicitacao_workflow_transicao');
+        $this->db->where('id_situacao_destino', $idSituacaoDestino);
+        $this->db->where('ativo', 1);
+        $this->db->where('(id_situacao_origem = '.$idSituacaoOrigem.' OR id_situacao_origem IS NULL)', null, false);
+
+        if ($idPermissao > 0) {
+            $this->db->where('(id_permissao = '.$idPermissao.' OR id_permissao IS NULL)', null, false);
+            $this->db->order_by('id_permissao', 'desc');
+        } else {
+            $this->db->where('id_permissao IS NULL', null, false);
+        }
+
+        $this->db->limit(1);
+        $query = $this->db->get();
+        $result = $query->row();
+
+        return $result ? $result : false;
+    }
+
+    public function calcularPrazoSla($dataBase, $slaHoras) {
+        if (!$slaHoras || (int) $slaHoras <= 0) {
+            return array(
+                'dt_prazo_sla' => null,
+                'h_prazo_sla' => null
+            );
+        }
+
+        $prazo = new DateTime($dataBase);
+        $prazo->modify('+'.(int) $slaHoras.' hours');
+
+        return array(
+            'dt_prazo_sla' => $prazo->format('Y-m-d'),
+            'h_prazo_sla' => $prazo->format('H:i:s')
+        );
+    }
     
 
     public function inserirTramitacao($data,$returnId = false) {

@@ -257,6 +257,30 @@ class Solicitacao extends CI_Controller {
             } catch (Exception $e) {
                $dataInicial = date('Y/m/d'); 
             }
+
+            $idSituacaoOrigem = $this->input->post('id_situacao_ori');
+            $idSituacaoDestino = $this->input->post('id_situacao');
+            $idUsuarioResponsavel = $this->input->post('id_usuario_responsavel');
+            $transicaoWorkflow = null;
+            $prazoSla = array('dt_prazo_sla' => null, 'h_prazo_sla' => null);
+
+            if ($idSituacaoDestino !== $idSituacaoOrigem) {
+                $transicaoWorkflow = $this->solicitacao_model->getTransicaoWorkflow($idSituacaoOrigem, $idSituacaoDestino, $this->session->userdata('permissao'));
+
+                if ($transicaoWorkflow === false) {
+                    $this->session->set_flashdata('error','Transicao de situacao nao permitida pelo workflow.');
+                    redirect(base_url() . 'index.php/solicitacao/editar/'.$this->input->post('id'));
+                }
+
+                if ($transicaoWorkflow && (int) $transicaoWorkflow->responsavel_obrigatorio == 1 && !$idUsuarioResponsavel) {
+                    $this->session->set_flashdata('error','Responsavel obrigatorio para esta transicao do workflow.');
+                    redirect(base_url() . 'index.php/solicitacao/editar/'.$this->input->post('id'));
+                }
+
+                if ($transicaoWorkflow && (int) $transicaoWorkflow->sla_horas > 0) {
+                    $prazoSla = $this->solicitacao_model->calcularPrazoSla(date('Y-m-d H:i:s'), $transicaoWorkflow->sla_horas);
+                }
+            }
             /*
             $data = array(
                 'dt_inicio' => $dataInicial,
@@ -289,13 +313,24 @@ class Solicitacao extends CI_Controller {
                 'id_usuario' => $this->session->userdata('id')                
             );
 
+            if ($idSituacaoDestino !== $idSituacaoOrigem) {
+                $data['sla_horas'] = ($transicaoWorkflow && $transicaoWorkflow->sla_horas) ? $transicaoWorkflow->sla_horas : null;
+                $data['dt_prazo_sla'] = $prazoSla['dt_prazo_sla'];
+                $data['h_prazo_sla'] = $prazoSla['h_prazo_sla'];
+            }
+
 
             if ($this->solicitacao_model->edit('solicitacao', $data, 'id', $this->input->post('id')) == TRUE) {
                 $flag = true;
                 if ($this->input->post('id_situacao') !== $this->input->post('id_situacao_ori')) {
                     $datat = array(
                         'id_solicitacao' => set_value('id'),
+                        'id_situacao_origem' => set_value('id_situacao_ori'),
                         'id_situacao' => set_value('id_situacao'),
+                        'id_usuario' => $this->session->userdata('id'),
+                        'id_usuario_responsavel' => set_value('id_usuario_responsavel'),
+                        'sla_horas' => ($transicaoWorkflow && $transicaoWorkflow->sla_horas) ? $transicaoWorkflow->sla_horas : null,
+                        'dt_prazo_sla' => $prazoSla['dt_prazo_sla'],
                         'data' => date('Y-m-d-H.i.s')
                         
                     );

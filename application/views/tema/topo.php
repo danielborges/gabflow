@@ -1,8 +1,8 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Gabinete Virtual</title>
+<title>GabFlow</title>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="stylesheet" href="<?php echo base_url();?>assets/css/bootstrap.min.css" />
@@ -20,7 +20,7 @@
 
 <!--Header-part-->
 <div id="header">
-  <h1><a href="">Gabinete Virtual</a></h1>
+  <h1><a href="">GabFlow</a></h1>
 </div>
 <!--close-Header-part--> 
 
@@ -65,10 +65,6 @@
     
     <?php if($this->permission->checkPermission($this->session->userdata('permissao'),'vSolicitacao')){ ?>
         <li class="<?php if(isset($menuSolicitacao)){echo 'active';};?>"><a href="<?php echo base_url()?>index.php/solicitacao"><i class="icon icon-tags"></i> <span>Solicitação</span></a></li>
-    <?php } ?>
-
-    <?php if($this->permission->checkPermission($this->session->userdata('permissao'),'vSolicitacao')){ ?>
-        <li class="<?php if(isset($menuContato)){echo 'active';};?>"><a href="<?php echo base_url()?>index.php/contatos"><i class="icon icon-comments-alt"></i> <span>Contatos</span></a></li>
     <?php } ?>
 
 <!--    
@@ -220,7 +216,7 @@
 </div>
 <!--Footer-part-->
 <div class="row-fluid">
-  <div id="footer" class="span12"> <?php echo date('Y'); ?> &copy; Gabinete Virtual </div>
+  <div id="footer" class="span12"> <?php echo date('Y'); ?> &copy; GabFlow </div>
 </div>
 <!--end-Footer-part-->
 
@@ -231,7 +227,6 @@
 
 </body>
 </html>
-
 
 
 

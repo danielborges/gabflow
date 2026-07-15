@@ -7,10 +7,10 @@ $query_builder = TRUE;
 
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => '192.168.0.2',
-	'username' => 'teste',
-	'password' => 'teste',
-	'database' => 'mapos',
+	'hostname' => getenv('DB_HOST') ? getenv('DB_HOST') : '192.168.0.2',
+	'username' => getenv('DB_USER') ? getenv('DB_USER') : 'teste',
+	'password' => getenv('DB_PASSWORD') ? getenv('DB_PASSWORD') : 'teste',
+	'database' => getenv('DB_NAME') ? getenv('DB_NAME') : 'mapos',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,

@@ -1,4 +1,4 @@
-<!--[if lt IE 9]><script language="javascript" type="text/javascript" src="<?php echo base_url();?>js/dist/excanvas.min.js"></script><![endif]-->
+﻿<!--[if lt IE 9]><script language="javascript" type="text/javascript" src="<?php echo base_url();?>js/dist/excanvas.min.js"></script><![endif]-->
 
 <script language="javascript" type="text/javascript" src="<?php echo base_url();?>assets/js/dist/jquery.jqplot.min.js"></script>
 <link rel="stylesheet" type="text/css" href="<?php echo base_url();?>assets/js/dist/jquery.jqplot.min.css" />
@@ -19,8 +19,8 @@
         <?php if($this->permission->checkPermission($this->session->userdata('permissao'),'vSolicitacao')){ ?>
             <li class="bg_lg"> <a href="<?php echo base_url()?>index.php/solicitacao"> <i class="icon-tags"></i> Solicitações</a> </li>
         <?php } ?>
-        <?php if($this->permission->checkPermission($this->session->userdata('permissao'),'vServico')){ ?>
-            <li class="bg_ly"> <a href="<?php echo base_url()?>index.php/contato"> <i class="icon-comments-alt"></i> Contatos</a> </li>
+        <?php if($this->permission->checkPermission($this->session->userdata('permissao'),'vArquivo')){ ?>
+            <li class="bg_ly"> <a href="<?php echo base_url()?>index.php/arquivos"> <i class="icon-hdd"></i> Arquivos</a> </li>
         <?php } ?>
         <?php if($this->permission->checkPermission($this->session->userdata('permissao'),'vPartido')){ ?>
             <li class="bg_lo"> <a href="<?php echo base_url()?>index.php/partido"> <i class="icon-edit"></i> Cadastros Aux.</a> </li>
@@ -214,7 +214,6 @@
                             <li class="bg_lh"><i class="icon-group"></i> <strong><?php echo $this->db->count_all('pessoa_fisica');?></strong> <small>Pessoa Física</small></li>
                             <li class="bg_lh"><i class="icon-building"></i> <strong><?php echo $this->db->count_all('pessoa_juridica');?></strong> <small>Pessoa Jurídica </small></li>
                             <li class="bg_lh"><i class="icon-tags"></i> <strong><?php echo $this->db->count_all('solicitacao');?></strong> <small>Solicitações</small></li>
-                            <li class="bg_lh"><i class="icon-comments-alt"></i> <strong><?php echo $this->db->count_all('servicos');?></strong> <small>Contatos</small></li>
                             <li class="bg_lh"><i class="icon-file"></i> <strong><?php echo $this->db->count_all('documentos');?></strong> <small>Arquivos</small></li>
                             
                         </ul>

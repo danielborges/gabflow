@@ -184,7 +184,10 @@
                                     <table class="table table-bordered">
                                         <thead>
                                             <tr>
+                                                <th>Origem</th>
                                                 <th>Tramitação</th>
+                                                <th>Responsavel</th>
+                                                <th>SLA</th>
                                                 <th>Data</th>
                                                 <th>Ação</th>
                                             </tr>
@@ -192,8 +195,14 @@
                                         <tbody>
                                             <?php 
                                         foreach ($tramitacoes as $t) {
+                                            $origem = !empty($t->descricao_origem) ? $t->descricao_origem : '-';
+                                            $responsavel = !empty($t->nome_usuario_responsavel) ? $t->nome_usuario_responsavel : '-';
+                                            $sla = !empty($t->dt_prazo_sla) ? date('d/m/Y', strtotime($t->dt_prazo_sla)) : '-';
                                             echo '<tr>';
+                                            echo '<td>'.$origem.'</td>';
                                             echo '<td>'.$t->descricao.'</td>';
+                                            echo '<td>'.$responsavel.'</td>';
+                                            echo '<td>'.$sla.'</td>';
                                             echo '<td>'. date('d/m/Y', strtotime($t->data)).'</td>';
                                             echo '<td><span idAcao="'.$t->id.'" title="Excluir Tramitação" class="btn btn-danger"><i class="icon-remove icon-white"></i></span></td>';
                                            
@@ -634,7 +643,5 @@ $(document).ready(function(){
 });
 
 </script>
-
-
 
 

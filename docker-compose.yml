@@ -1,0 +1,41 @@
+services:
+  app:
+    build:
+      context: .
+    container_name: gabflow-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_BASE_URL: http://localhost:8080/
+      DB_HOST: db
+      DB_USER: gabflow
+      DB_PASSWORD: gabflow
+      DB_NAME: mapos
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  db:
+    image: mariadb:10.5
+    container_name: gabflow-db
+    command: --sql-mode=TRADITIONAL,ALLOW_INVALID_DATES
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mapos
+      MYSQL_USER: gabflow
+      MYSQL_PASSWORD: gabflow
+    volumes:
+      - gabflow-db-data:/var/lib/mysql
+      - ./banco.sql:/docker-entrypoint-initdb.d/01-banco.sql:ro
+      - ./updates/create_gabinete_virtual_schema.sql:/docker-entrypoint-initdb.d/02-gabflow-schema.sql:ro
+      - ./docker/mysql-init/03-dev-data.sql:/docker-entrypoint-initdb.d/03-dev-data.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  gabflow-db-data:

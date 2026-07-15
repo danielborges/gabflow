@@ -28,7 +28,7 @@ $config['app_version'] = '0.11';
 | a PHP script and you can easily do that on your own.
 |
 */
-$config['base_url'] = 'http://www.camarajf.mg.gov.br/gabinetevirtual';
+$config['base_url'] = getenv('APP_BASE_URL') ? getenv('APP_BASE_URL') : 'http://www.camarajf.mg.gov.br/gabinetevirtual';
 
 /*
 |--------------------------------------------------------------------------
