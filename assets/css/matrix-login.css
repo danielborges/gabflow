@@ -39,29 +39,112 @@ hr{ border-top-color:#dadada;}
 .bg_lv{ background:#603bbc;}
 .bg_lh{ background:#b6b3b3;}
 
-body { background-color:#2E363F;    padding: 0;    margin-top:10%;}
-#logo, #loginbox {    width: 32%;    margin-left: auto;    margin-right: auto;    position: relative;}
+:root {
+ --gabflow-navy:#061f4f;
+ --gabflow-blue:#1489f5;
+ --gabflow-cyan:#14b8c8;
+ --gabflow-green:#20d69b;
+ --gabflow-surface:#ffffff;
+ --gabflow-border:#d8e7f4;
+ --gabflow-muted:#5f7187;
+}
+
+body {
+ background:#eef7fb;
+ background:linear-gradient(145deg,#f8fcff 0%,#eef7fb 52%,#e9fff7 100%);
+ padding:0;
+ margin-top:7%;
+ min-height:100%;
+ color:var(--gabflow-navy);
+}
+#logo, #loginbox {    width: 360px;    max-width:92%;    margin-left: auto;    margin-right: auto;    position: relative;}
 #logo img {  margin: 0 auto;    display: block;}
-#loginbox { overflow: hidden !important;    text-align: left;    position: relative; }
-#loginbox form{ width:100%; background:#2E363F; position:relative; top:0; left:0; }
-#loginbox .form-actions { padding: 14px 20px 15px;}
+#loginbox {
+ overflow:hidden !important;
+ text-align:left;
+ position:relative;
+ background:var(--gabflow-surface);
+ border:1px solid var(--gabflow-border);
+ border-radius:8px;
+ box-shadow:0 24px 55px rgba(6,31,79,.16);
+}
+#loginbox form{ width:100%; background:var(--gabflow-surface); position:relative; top:0; left:0; }
+#loginbox .form-actions { padding:18px 28px 28px;}
 #loginbox .form-actions .pull-left { margin-top:0px;}
 #loginbox form#loginform { z-index: 200; display:block;}
 #loginbox form#recoverform { z-index: 100;     display:none;}
 #loginbox form#recoverform .form-actions {    margin-top: 10px;}
 #loginbox .main_input_box { margin:0 auto; text-align:center; font-size:13px;}
-#loginbox .main_input_box .add-on{  padding:9px 9px; *line-height:31px; color:#fff;  width:30px; display:inline-block;}
-#loginbox .main_input_box input{ height:30px; border:0px; display:inline-block; width:75%; line-height:28px;  margin-bottom:3px;}
-#loginbox .controls{ padding:0 20px;}
-#loginbox .control-group{ padding:20px 0; margin-bottom:0px;}
-.form-vertical, .form-actions {  margin-bottom: 0; background:none; border-top:1px solid #3f4954; }
-#loginbox .normal_text{ padding:15px 10px; text-align:center; font-size:14px; line-height:20px; background:#2E363F; color:#fff; }
+#loginbox .main_input_box .add-on{
+ padding:10px 9px;
+ *line-height:32px;
+ color:#fff;
+ width:34px;
+ display:inline-block;
+ background:linear-gradient(135deg,var(--gabflow-blue),var(--gabflow-cyan));
+ border:1px solid transparent;
+ border-radius:6px 0 0 6px;
+ box-shadow:0 6px 14px rgba(20,137,245,.16);
+}
+#loginbox .main_input_box .bg_lb{ background:linear-gradient(135deg,var(--gabflow-cyan),var(--gabflow-green)); }
+#loginbox .main_input_box input{
+ height:34px;
+ border:1px solid var(--gabflow-border);
+ border-left:0;
+ display:inline-block;
+ width:75%;
+ line-height:32px;
+ margin-bottom:3px;
+ color:var(--gabflow-navy);
+ background:#fafdff;
+ border-radius:0 6px 6px 0;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+#loginbox .main_input_box input:focus{
+ background:#fff;
+ border-color:#a6d9ee;
+ box-shadow:0 0 0 3px rgba(20,184,200,.16);
+ outline:0;
+}
+#loginbox .controls{ padding:0 28px;}
+#loginbox .control-group{ padding:12px 0; margin-bottom:0px;}
+.form-vertical, .form-actions {  margin-bottom:0; background:none; border-top:1px solid #e7f0f7; }
+#loginbox .normal_text{ padding:15px 10px; text-align:center; font-size:14px; line-height:20px; background:var(--gabflow-surface); color:var(--gabflow-muted); }
+#loginbox .login-brand{ padding:28px 10px 18px; border-bottom:0; }
+#loginbox .login-brand h3{ margin:0; line-height:1; }
+#loginbox .login-brand img{ display:block; width:180px; max-width:58%; height:auto; margin:0 auto; }
+#loginbox .btn-success{
+ width:100%;
+ border:0;
+ border-radius:6px;
+ padding:11px 18px;
+ color:#fff;
+ text-shadow:none;
+ background:linear-gradient(135deg,var(--gabflow-blue),var(--gabflow-cyan) 58%,var(--gabflow-green));
+ box-shadow:0 12px 24px rgba(20,137,245,.22);
+}
+#loginbox .btn-success:hover,
+#loginbox .btn-success:focus{
+ color:#fff;
+ background:linear-gradient(135deg,#0d76dc,var(--gabflow-cyan) 58%,#18c88f);
+ box-shadow:0 14px 28px rgba(20,137,245,.28);
+}
+#loginbox .alert-danger{
+ margin:18px 24px 0;
+ border-radius:6px;
+ border-color:#f2d3d3;
+ background:#fff5f5;
+ color:#8a2f2f;
+}
 @media (max-width:800px){
 #logo { width: 60%; }
-#loginbox{ width:80%}
+#loginbox{ width:80%; max-width:360px;}
 }
 @media (max-width: 480px){
 #logo { width: 40%; }
-#loginbox{ width:90%}
+#loginbox{ width:90%; margin-top:20px;}
+#loginbox .login-brand img{ width:140px; max-width:64%; }
 #loginbox .control-group{ padding:8px 0; margin-bottom:0px;}
+#loginbox .controls{ padding:0 18px;}
+#loginbox .form-actions{ padding:16px 18px 22px;}
 }

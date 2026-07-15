@@ -91,7 +91,7 @@ class Solicitacao extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aSolicitacao')){
            $this->session->set_flashdata('error','Você não tem permissão para adicionar Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -234,7 +234,7 @@ class Solicitacao extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'eSolicitacao')){
            $this->session->set_flashdata('error','Você não tem permissão para editar Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -365,7 +365,7 @@ class Solicitacao extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vSolicitacao')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['custom_error'] = '';
@@ -386,7 +386,7 @@ class Solicitacao extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vSolicitacao')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['custom_error'] = '';
@@ -401,7 +401,7 @@ class Solicitacao extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'dSolicitacao')) {
            $this->session->set_flashdata('error','Você não tem permissão para excluir Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         
         $id =  $this->input->post('id');

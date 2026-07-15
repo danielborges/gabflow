@@ -11,7 +11,7 @@
                 <?php if ($custom_error != '') {
                     echo '<div class="alert alert-danger">' . $custom_error . '</div>';
                 } ?>
-                <form action="<?php echo current_url(); ?>" id="formPessoaFisica" method="post" class="form-horizontal" >
+                <form action="<?php echo current_url(); ?>" id="formPessoaFisica" method="post" class="form-horizontal gabflow-person-form" >
                     <div class="control-group">
                         <label for="tratamento" class="control-label">Tratamento</label>
                         <div class="controls">
@@ -32,12 +32,14 @@
                     </div>
 
                     <div class="control-group">
-                        <label for="sexo" class="control-label">Sexo<span class="required">*</span></label>
-                        <div class="controls" id=sexo>
-                            <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1">
-                            <label class="form-check-label" for="inlineRadio1">Feminino</label>
-                            <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2">
-                            <label class="form-check-label" for="inlineRadio2">Maculino</label>
+                        <label for="sexo" class="control-label">Identidade de Gênero</label>
+                        <div class="controls">
+                            <select id="sexo" name="sexo">
+                                <option value="">Selecione uma opção</option>
+                                <option value="Masculino" <?php echo set_select('sexo', 'Masculino'); ?>>Masculino</option>
+                                <option value="Feminino" <?php echo set_select('sexo', 'Feminino'); ?>>Feminino</option>
+                                <option value="Prefiro não responder" <?php echo set_select('sexo', 'Prefiro não responder'); ?>>Prefiro não responder</option>
+                            </select>
                         </div>
                     </div>
 
@@ -53,34 +55,16 @@
                             <input id="titulo_eleitor" type="text" name="titulo_eleitor" value="<?php echo set_value('titulo_eleitor'); ?>"  />
                         </div>
                     </div>
-                    <div class="control-group">
-                        <label for="tel_residencial" class="control-label">Telefone Residencial<span class="required">*</span></label>
+                    <div class="control-group gabflow-field-wide">
+                        <label for="tel_residencial" class="control-label">Telefone<span class="required">*</span></label>
                         <div class="controls">
-                            <input id="tel_residencial" type="text" name="tel_residencial" value="<?php echo set_value('tel_residencial'); ?>"  />
-                        </div>
-                    </div>
-                    <div class="control-group">
-                        <label for="tel_celular" class="control-label">Telefone Celular</label>
-                        <div class="controls">
-                            <input id="tel_celular" type="text" name="tel_celular" value="<?php echo set_value('tel_celular'); ?>"  />
-                        </div>
-                    </div>
-                    <div class="control-group">
-                        <label for="is_whatsapp" class="control-label">Whatsapp</label>
-                        <div class="controls">
-                            <input id="is_whatsapp" type="checkbox" name="is_whatsapp" value="<?php echo set_value('whatsapp'); ?>"  />
-                        </div>
-                    </div>
-                    <div class="control-group">
-                        <label for="tel_comercial" class="control-label">Telefone Comercial</label>
-                        <div class="controls">
-                            <input id="tel_comercial" type="text" name="tel_comercial" value="<?php echo set_value('tel_comercial'); ?>"  />
-                        </div>
-                    </div>
-                    <div class="control-group">
-                        <label for="tel_outro" class="control-label">Telefone Outro</label>
-                        <div class="controls">
-                            <input id="tel_outro" type="text" name="tel_outro" value="<?php echo set_value('tel_outro'); ?>"  />
+                            <div class="phone-whatsapp-row">
+                                <input id="tel_residencial" type="text" name="tel_residencial" value="<?php echo set_value('tel_residencial'); ?>" placeholder="(00) 00000-0000" />
+                                <label class="checkbox inline whatsapp-check" for="whatsapp">
+                                    <input id="whatsapp" type="checkbox" name="whatsapp" value="1" <?php echo set_checkbox('whatsapp', '1'); ?> />
+                                    WhatsApp
+                                </label>
+                            </div>
                         </div>
                     </div>
                     <div class="control-group">
@@ -185,10 +169,7 @@
 		$("#cpf").mask("999.999.999-99");
         $("#titulo_eleitor").mask("999999999999");
 		$("#end_cep").mask("99999-999");
-		$("#tel_residencial").mask("(99) 9999-9999");
-		$("#tel_celular").mask("(99) 99999-9999");
-        $("#tel_outro").mask("(99) 99999-9999");
-        $("#tel_comercial").mask("(99) 99999-9999");
+		$("#tel_residencial").mask("(99) 99999-9999");
 	});
 
       $(document).ready(function(){

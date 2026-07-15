@@ -226,6 +226,11 @@ $config = array('clientes' => array(array(
                                     'field'=>'nome',
                                     'label'=>'Nome',
                                     'rules'=>'required|trim'
+                                ),
+                                array(
+                                    'field'=>'tel_residencial',
+                                    'label'=>'Telefone',
+                                    'rules'=>'required|trim'
                                 ))              
 
                 ,
@@ -311,22 +316,4 @@ $config = array('clientes' => array(array(
                                     'label'=>'Tipo',
                                     'rules'=>'required|trim'
                                 ))
-                ,
-                'vendas' => array(array(
-
-                                    'field' => 'dataVenda',
-                                    'label' => 'Data da Venda',
-                                    'rules' => 'required|trim'
-                                ),
-                                array(
-                                    'field'=>'clientes_id',
-                                    'label'=>'clientes',
-                                    'rules'=>'trim|required'
-                                ),
-                                array(
-                                    'field'=>'usuarios_id',
-                                    'label'=>'usuarios_id',
-                                    'rules'=>'trim|required'
-                                ))
 		);
-			   

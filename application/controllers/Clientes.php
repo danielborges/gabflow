@@ -24,7 +24,7 @@ class Clientes extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vCliente')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar clientes.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         $this->load->library('table');
         $this->load->library('pagination');
@@ -66,7 +66,7 @@ class Clientes extends CI_Controller {
     function adicionar() {
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aCliente')){
            $this->session->set_flashdata('error','Você não tem permissão para adicionar clientes.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -112,7 +112,7 @@ class Clientes extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'eCliente')){
            $this->session->set_flashdata('error','Você não tem permissão para editar clientes.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -159,7 +159,7 @@ class Clientes extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vCliente')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar clientes.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['custom_error'] = '';
@@ -176,7 +176,7 @@ class Clientes extends CI_Controller {
             
             if(!$this->permission->checkPermission($this->session->userdata('permissao'),'dCliente')){
                $this->session->set_flashdata('error','Você não tem permissão para excluir clientes.');
-               redirect(base_url());
+               redirect('gabinetevirtual');
             }
 
             

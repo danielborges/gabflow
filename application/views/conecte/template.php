@@ -44,7 +44,6 @@
         <li class="<?php if(isset($menuPainel)){echo 'active';};?>"><a href="<?php echo base_url()?>index.php/mine/painel"><i class="icon icon-home"></i> <span>Painel</span></a></li>
         <li class="<?php if(isset($menuConta)){echo 'active';};?>"><a href="<?php echo base_url()?>index.php/mine/conta"><i class="icon icon-star"></i> <span>Minha Conta</span></a></li>
         <li class="<?php if(isset($menuOs)){echo 'active';};?>"><a href="<?php echo base_url()?>index.php/mine/os"><i class="icon icon-tags"></i> <span>Ordens de Serviço</span></a></li>
-        <li class="<?php if(isset($menuVendas)){echo 'active';};?>"><a href="<?php echo base_url()?>index.php/mine/compras"><i class="icon icon-shopping-cart"></i> <span>Compras</span></a></li>
         <li class=""><a href="<?php echo base_url()?>index.php/mine/sair"><i class="icon icon-share-alt"></i> <span>Sair</span></a></li>
         
       </ul>

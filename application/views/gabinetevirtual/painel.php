@@ -1,4 +1,4 @@
-﻿<!--[if lt IE 9]><script language="javascript" type="text/javascript" src="<?php echo base_url();?>js/dist/excanvas.min.js"></script><![endif]-->
+<!--[if lt IE 9]><script language="javascript" type="text/javascript" src="<?php echo base_url();?>js/dist/excanvas.min.js"></script><![endif]-->
 
 <script language="javascript" type="text/javascript" src="<?php echo base_url();?>assets/js/dist/jquery.jqplot.min.js"></script>
 <link rel="stylesheet" type="text/css" href="<?php echo base_url();?>assets/js/dist/jquery.jqplot.min.css" />
@@ -24,9 +24,6 @@
         <?php } ?>
         <?php if($this->permission->checkPermission($this->session->userdata('permissao'),'vPartido')){ ?>
             <li class="bg_lo"> <a href="<?php echo base_url()?>index.php/partido"> <i class="icon-edit"></i> Cadastros Aux.</a> </li>
-        <?php } ?>
-        <?php if($this->permission->checkPermission($this->session->userdata('permissao'),'vVenda')){ ?>
-            <li class="bg_ls"> <a href="<?php echo base_url()?>index.php/vendas"><i class="icon-file"></i> Relatórios</a></li>
         <?php } ?>
       </ul>
     </div>

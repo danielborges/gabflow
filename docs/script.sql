@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS `ci_sessions` (
 CREATE TABLE IF NOT EXISTS `clientes` (
   `idClientes` INT(11) NOT NULL AUTO_INCREMENT,
   `nomeCliente` VARCHAR(255) NOT NULL,
-  `sexo` VARCHAR(20) NULL,
+  `sexo` VARCHAR(30) NULL,
   `pessoa_fisica` BOOLEAN NOT NULL DEFAULT 1,
   `documento` VARCHAR(20) NOT NULL,
   `telefone` VARCHAR(20) NOT NULL,

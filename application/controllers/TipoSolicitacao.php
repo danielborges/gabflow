@@ -27,7 +27,7 @@ class TipoSolicitacao extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vTipoSolicitacao')) {
            $this->session->set_flashdata('error','Você não tem permissão para visualizar o cadastro de Tipo de Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         $this->load->library('table');
         $this->load->library('pagination');
@@ -65,7 +65,7 @@ class TipoSolicitacao extends CI_Controller {
     function adicionar() {
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aTipoSolicitacao')){
            $this->session->set_flashdata('error','Você não tem permissão para adicionar Tipo de Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -99,7 +99,7 @@ class TipoSolicitacao extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'eTipoSolicitacao')){
            $this->session->set_flashdata('error','Você não tem permissão para editar Tipo de Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -136,7 +136,7 @@ class TipoSolicitacao extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vTipoSolicitacao')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar Tipo de Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['custom_error'] = '';
@@ -151,7 +151,7 @@ class TipoSolicitacao extends CI_Controller {
             
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'dTipoSolicitacao')) {
            $this->session->set_flashdata('error','Você não tem permissão para excluir Tipo de Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         
         $id =  $this->input->post('id');

@@ -25,7 +25,7 @@ class Financeiro extends CI_Controller {
 	public function lancamentos(){
 		if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vLancamento')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar lançamentos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
 		$where = '';
@@ -203,7 +203,7 @@ class Financeiro extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aLancamento')){
            $this->session->set_flashdata('error','Você não tem permissão para adicionar lançamentos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -270,7 +270,7 @@ class Financeiro extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aLancamento')){
            $this->session->set_flashdata('error','Você não tem permissão para adicionar lançamentos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -337,7 +337,7 @@ class Financeiro extends CI_Controller {
     public function editar(){   
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'eLancamento')){
            $this->session->set_flashdata('error','Você não tem permissão para editar lançamentos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -410,7 +410,7 @@ class Financeiro extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'dLancamento')){
            $this->session->set_flashdata('error','Você não tem permissão para excluir lançamentos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
     	$id = $this->input->post('id');

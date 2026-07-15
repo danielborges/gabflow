@@ -26,7 +26,7 @@ class TipoJuridica extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vTipoJuridica')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar o cadastro de Tipo de Pessoa Jurídica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         $this->load->library('table');
         $this->load->library('pagination');
@@ -64,7 +64,7 @@ class TipoJuridica extends CI_Controller {
     function adicionar() {
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aTipoJuridica')) {
            $this->session->set_flashdata('error','Você não tem permissão para adicionar Tipo de Pessoa Jurídica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -98,7 +98,7 @@ class TipoJuridica extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'eTipoJuridica')){
            $this->session->set_flashdata('error','Você não tem permissão para editar Tipo de Pessoa Jurídica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -136,7 +136,7 @@ class TipoJuridica extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vTipoJuridica')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar Tipo de Pessoa Jurídica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['custom_error'] = '';
@@ -151,7 +151,7 @@ class TipoJuridica extends CI_Controller {
             
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'dTipoJuridica')){
            $this->session->set_flashdata('error','Você não tem permissão para excluir Tipo de Pessoa Jurídica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         

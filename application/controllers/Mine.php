@@ -86,7 +86,6 @@ class Mine extends CI_Controller {
         }
 
         $data['menuPainel'] = 'painel';
-		$data['compras'] = $this->Conecte_model->getLastCompras($this->session->userdata('cliente_id'));
 		$data['os'] = $this->Conecte_model->getLastOs($this->session->userdata('cliente_id'));
 		$data['output'] = 'conecte/painel';
 		$this->load->view('conecte/template',$data);
@@ -149,48 +148,7 @@ class Mine extends CI_Controller {
         $this->load->view('conecte/template',$data);
     }
 
-	public function compras(){
-		
-		if(!session_id() || !$this->session->userdata('conectado')){
-        	redirect('mine');
-        }
-
-        $data['menuVendas'] = 'vendas';
-		$this->load->library('pagination');
-        
-        
-        $config['base_url'] = base_url().'index.php/mine/compras/';
-        $config['total_rows'] = $this->Conecte_model->count('vendas',$this->session->userdata('cliente_id'));
-        $config['per_page'] = 10;
-        $config['next_link'] = 'Próxima';
-        $config['prev_link'] = 'Anterior';
-        $config['full_tag_open'] = '<div class="pagination alternate"><ul>';
-        $config['full_tag_close'] = '</ul></div>';
-        $config['num_tag_open'] = '<li>';
-        $config['num_tag_close'] = '</li>';
-        $config['cur_tag_open'] = '<li><a style="color: #2D335B"><b>';
-        $config['cur_tag_close'] = '</b></a></li>';
-        $config['prev_tag_open'] = '<li>';
-        $config['prev_tag_close'] = '</li>';
-        $config['next_tag_open'] = '<li>';
-        $config['next_tag_close'] = '</li>';
-        $config['first_link'] = 'Primeira';
-        $config['last_link'] = 'Última';
-        $config['first_tag_open'] = '<li>';
-        $config['first_tag_close'] = '</li>';
-        $config['last_tag_open'] = '<li>';
-        $config['last_tag_close'] = '</li>';
-        	
-        $this->pagination->initialize($config); 	
-
-		$data['results'] = $this->Conecte_model->getCompras('vendas','*','',$config['per_page'],$this->uri->segment(3),'','',$this->session->userdata('cliente_id'));
-       
-	    $data['output'] = 'conecte/compras';
-       	$this->load->view('conecte/template',$data);
-
-	}
-
-	public function os(){
+public function os(){
 		
 		if(!session_id() || !$this->session->userdata('conectado')){
         	redirect('mine');
@@ -279,55 +237,7 @@ class Mine extends CI_Controller {
 
     }
 
-	public function visualizarCompra($id = null){
-		
-		if(!session_id() || !$this->session->userdata('conectado') ){
-        	redirect('mine');
-        }
-
-        $data['menuVendas'] = 'vendas';
-		$data['custom_error'] = '';
-        $this->load->model('gabinetevirtual_model');
-        $this->load->model('vendas_model');
-        $data['result'] = $this->vendas_model->getById($this->uri->segment(3));
-        $data['produtos'] = $this->vendas_model->getProdutos($this->uri->segment(3));
-        $data['emitente'] = $this->gabinetevirtual_model->getEmitente();
-
-        if($data['result']->clientes_id != $this->session->userdata('cliente_id')){
-            $this->session->set_flashdata('error', 'Esta OS não pertence ao cliente logado.');
-            redirect('mine/painel');
-        }
-
-
-        $data['output'] = 'conecte/visualizar_compra';
-        $this->load->view('conecte/template', $data);
-    }
-    
-    public function imprimirCompra($id = null){
-		
-		if(!session_id() || !$this->session->userdata('conectado') ){
-        	redirect('mine');
-        }
-
-        $data['menuVendas'] = 'vendas';
-		$data['custom_error'] = '';
-        $this->load->model('gabinetevirtual_model');
-        $this->load->model('vendas_model');
-        $data['result'] = $this->vendas_model->getById($this->uri->segment(3));
-        $data['produtos'] = $this->vendas_model->getProdutos($this->uri->segment(3));
-        $data['emitente'] = $this->gabinetevirtual_model->getEmitente();
-
-        if($data['result']->clientes_id != $this->session->userdata('cliente_id')){
-            $this->session->set_flashdata('error', 'Esta OS não pertence ao cliente logado.');
-            redirect('mine/painel');
-        }
-
-
-        $this->load->view('conecte/imprimirVenda', $data);
-	}
-
-
-    public function minha_ordem_de_servico($y = null, $when = null){
+public function minha_ordem_de_servico($y = null, $when = null){
 
         if(($y != null) && (is_numeric($y) )){
 

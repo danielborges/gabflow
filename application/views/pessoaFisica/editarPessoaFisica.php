@@ -28,7 +28,7 @@
                     </ul>
                     <div class="tab-content">
                          <div class="tab-pane active" id="tab1">
-                            <form action="<?php echo current_url(); ?>" id="formPessoaFisica" method="post" class="form-horizontal" >
+                            <form action="<?php echo current_url(); ?>" id="formPessoaFisica" method="post" class="form-horizontal gabflow-person-form" >
                                 <div class="control-group2">
                                     <label for="tratamento" class="control-label">Tratamento</label>
                                     <div class="controls">
@@ -51,12 +51,14 @@
                                 </div>
 
                                 <div class="control-group2">
-                                    <label for="sexo" class="control-label">Sexo<span class="required">*</span></label>
-                                    <div class="controls" id=sexo>
-                                        <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1">
-                                        <label class="form-check-label" for="inlineRadio1">Feminino</label>
-                                        <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2">
-                                        <label class="form-check-label" for="inlineRadio2">Maculino</label>
+                                    <label for="sexo" class="control-label">Identidade de Gênero</label>
+                                    <div class="controls">
+                                        <select id="sexo" name="sexo">
+                                            <option value="">Selecione uma opção</option>
+                                            <option value="Masculino" <?php echo ($result->sexo == 'Masculino') ? 'selected' : ''; ?>>Masculino</option>
+                                            <option value="Feminino" <?php echo ($result->sexo == 'Feminino') ? 'selected' : ''; ?>>Feminino</option>
+                                            <option value="Prefiro não responder" <?php echo ($result->sexo == 'Prefiro não responder') ? 'selected' : ''; ?>>Prefiro não responder</option>
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="control-group2">
@@ -71,17 +73,16 @@
                                         <input id="titulo_eleitor" type="text" name="titulo_eleitor" value="<?php echo $result->titulo_eleitor; ?>"  />
                                     </div>
                                 </div>
-                                <div class="control-group2">
-                                    <label for="tel_residencial" class="control-label">Telefone Residencial<span class="required">*</span></label>
+                                <div class="control-group2 gabflow-field-wide">
+                                    <label for="tel_residencial" class="control-label">Telefone<span class="required">*</span></label>
                                     <div class="controls">
-                                        <input id="tel_residencial" type="text" name="tel_residencial" value="<?php echo $result->tel_residencial; ?>"  />
-                                    </div>
-                                </div>
-
-                                <div class="control-group2">
-                                    <label for="tel_celular" class="control-label">Telefone Celular</label>
-                                    <div class="controls">
-                                        <input id="tel_celular" type="text" name="tel_celular" value="<?php echo $result->tel_celular; ?>"  />
+                                        <div class="phone-whatsapp-row">
+                                            <input id="tel_residencial" type="text" name="tel_residencial" value="<?php echo $result->tel_residencial; ?>" placeholder="(00) 00000-0000" />
+                                            <label class="checkbox inline whatsapp-check" for="whatsapp">
+                                                <input id="whatsapp" type="checkbox" name="whatsapp" value="1" <?php echo ($result->whatsapp != '') ? 'checked' : ''; ?> />
+                                                WhatsApp
+                                            </label>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="control-group2">
@@ -386,8 +387,7 @@
         $("#cpf").mask("999.999.999-99");
         $("#titulo_eleitor").mask("999999999999");
         $("#end_cep").mask("99999-999");
-        $("#tel_residencial").mask("(99) 9999-9999");
-        $("#tel_celular").mask("(99) 99999-9999");      
+        $("#tel_residencial").mask("(99) 99999-9999");
     });
 
     $(document).ready(function() {

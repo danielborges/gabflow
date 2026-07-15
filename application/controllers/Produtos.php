@@ -27,7 +27,7 @@ class Produtos extends CI_Controller {
         
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vProduto')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar produtos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('table');
@@ -70,7 +70,7 @@ class Produtos extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aProduto')){
            $this->session->set_flashdata('error','Você não tem permissão para adicionar produtos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -115,7 +115,7 @@ class Produtos extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'eProduto')){
            $this->session->set_flashdata('error','Você não tem permissão para editar produtos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         $this->load->library('form_validation');
         $this->data['custom_error'] = '';
@@ -163,7 +163,7 @@ class Produtos extends CI_Controller {
         
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vProduto')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar produtos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['result'] = $this->produtos_model->getById($this->uri->segment(3));
@@ -182,7 +182,7 @@ class Produtos extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'dProduto')){
            $this->session->set_flashdata('error','Você não tem permissão para excluir produtos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         

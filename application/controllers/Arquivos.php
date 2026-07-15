@@ -25,7 +25,7 @@ class Arquivos extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vArquivo')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar arquivos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
 		$this->load->library('pagination');
@@ -95,7 +95,7 @@ class Arquivos extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aArquivo')){
           $this->session->set_flashdata('error','Você não tem permissão para adicionar arquivos.');
-          redirect(base_url());
+          redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -163,7 +163,7 @@ class Arquivos extends CI_Controller {
         
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'eArquivo')){
           $this->session->set_flashdata('error','Você não tem permissão para editar arquivos.');
-          redirect(base_url());
+          redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -208,7 +208,7 @@ class Arquivos extends CI_Controller {
     	
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vArquivo')){
           $this->session->set_flashdata('error','Você não tem permissão para visualizar arquivos.');
-          redirect(base_url());
+          redirect('gabinetevirtual');
         }
 
     	if($id == null || !is_numeric($id)){
@@ -231,7 +231,7 @@ class Arquivos extends CI_Controller {
     public function excluir(){
     	if(!$this->permission->checkPermission($this->session->userdata('permissao'),'dArquivo')){
           $this->session->set_flashdata('error','Você não tem permissão para excluir arquivos.');
-          redirect(base_url());
+          redirect('gabinetevirtual');
         }
 
     	$id = $this->input->post('id');
@@ -268,7 +268,7 @@ class Arquivos extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aArquivo')){
           $this->session->set_flashdata('error','Você não tem permissão para adicionar arquivos.');
-          redirect(base_url());
+          redirect('gabinetevirtual');
         }
 	
     	$date = date('d-m-Y');

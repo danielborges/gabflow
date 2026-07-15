@@ -14,7 +14,7 @@ class Permissoes extends CI_Controller {
 
       if(!$this->permission->checkPermission($this->session->userdata('permissao'),'cPermissao')){
         $this->session->set_flashdata('error','Você não tem permissão para configurar as permissões no sistema.');
-        redirect(base_url());
+        redirect('gabinetevirtual');
       }
 
       $this->load->helper(array('form', 'codegen_helper'));
@@ -157,10 +157,6 @@ class Permissoes extends CI_Controller {
                   'dOs' => $this->input->post('dOs'),
                   'vOs' => $this->input->post('vOs'),
 
-                  'aVenda' => $this->input->post('aVenda'),
-                  'eVenda' => $this->input->post('eVenda'),
-                  'dVenda' => $this->input->post('dVenda'),
-                  'vVenda' => $this->input->post('vVenda'),
 
                   'aArquivo' => $this->input->post('aArquivo'),
                   'eArquivo' => $this->input->post('eArquivo'),
@@ -181,7 +177,6 @@ class Permissoes extends CI_Controller {
                   'rProduto' => $this->input->post('rProduto'),
                   'rServico' => $this->input->post('rServico'),
                   'rOs' => $this->input->post('rOs'),
-                  'rVenda' => $this->input->post('rVenda'),
                   'rFinanceiro' => $this->input->post('rFinanceiro'),
                   'rPessoaFisica' => $this->input->post('rPessoaFisica'),
                   'rPessoaJuridica' => $this->input->post('rPessoaJuridica'),
@@ -309,10 +304,6 @@ class Permissoes extends CI_Controller {
                   'dOs' => $this->input->post('dOs'),
                   'vOs' => $this->input->post('vOs'),
 
-                  'aVenda' => $this->input->post('aVenda'),
-                  'eVenda' => $this->input->post('eVenda'),
-                  'dVenda' => $this->input->post('dVenda'),
-                  'vVenda' => $this->input->post('vVenda'),
 
                   'aArquivo' => $this->input->post('aArquivo'),
                   'eArquivo' => $this->input->post('eArquivo'),
@@ -333,7 +324,6 @@ class Permissoes extends CI_Controller {
                   'rProduto' => $this->input->post('rProduto'),
                   'rServico' => $this->input->post('rServico'),
                   'rOs' => $this->input->post('rOs'),
-                  'rVenda' => $this->input->post('rVenda'),
                   'rFinanceiro' => $this->input->post('rFinanceiro'),
                   'rPessoaFisica' => $this->input->post('rPessoaFisica'),
                   'rPessoaJuridica' => $this->input->post('rPessoaJuridica'),

@@ -199,33 +199,4 @@ class Relatorios_model extends CI_Model {
         $query = "SELECT * FROM lancamentos WHERE data_vencimento BETWEEN ? and ? $whereTipo $whereSituacao";
         return $this->db->query($query, array($dataInicial,$dataFinal))->result();
     }
-
-
-    public function vendasRapid(){
-        $this->db->select('vendas.*,clientes.nomeCliente, usuarios.nome');
-        $this->db->from('vendas');
-        $this->db->join('clientes','clientes.idClientes = vendas.clientes_id');
-        $this->db->join('usuarios', 'usuarios.idUsuarios = vendas.usuarios_id');
-        return $this->db->get()->result();
-    }
-
-
-    public function vendasCustom($dataInicial = null,$dataFinal = null,$cliente = null,$responsavel = null){
-        $whereData = "";
-        $whereCliente = "";
-        $whereResponsavel = "";
-        $whereStatus = "";
-        if($dataInicial != null){
-            $whereData = "AND dataVenda BETWEEN ".$this->db->escape($dataInicial)." AND ".$this->db->escape($dataFinal);
-        }
-        if($cliente != null){
-            $whereCliente = "AND clientes_id = ".$this->db->escape($cliente);
-        }
-        if($responsavel != null){
-            $whereResponsavel = "AND usuarios_id = ".$this->db->escape($responsavel);
-        }
-       
-        $query = "SELECT vendas.*,clientes.nomeCliente,usuarios.nome FROM vendas LEFT JOIN clientes ON vendas.clientes_id = clientes.idClientes LEFT JOIN usuarios ON vendas.usuarios_id = usuarios.idUsuarios WHERE idVendas != 0 $whereData $whereCliente $whereResponsavel";
-        return $this->db->query($query)->result();
-    }
 }

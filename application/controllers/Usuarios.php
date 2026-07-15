@@ -14,7 +14,7 @@ class Usuarios extends CI_Controller {
         }
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'cUsuario')){
           $this->session->set_flashdata('error','Você não tem permissão para configurar os usuários.');
-          redirect(base_url());
+          redirect('gabinetevirtual');
         }
 
         $this->load->helper(array('form', 'codegen_helper'));

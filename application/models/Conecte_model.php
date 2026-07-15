@@ -29,36 +29,6 @@ class Conecte_model extends CI_Model {
         return $this->db->get('os')->result();
     }   
 
-    public function getLastCompras($cliente){
-        
-        $this->db->select('vendas.*,usuarios.nome');
-        $this->db->from('vendas');
-        $this->db->join('usuarios', 'usuarios.idUsuarios = vendas.usuarios_id');
-        $this->db->where('clientes_id',$cliente);
-        $this->db->limit(5);
-
-        return $this->db->get()->result();
-    }
-
-
-    public function getCompras($table,$fields,$where='',$perpage=0,$start=0,$one=false,$array='array',$cliente){
-        
-        $this->db->select($fields);
-        $this->db->from($table);
-        $this->db->join('usuarios', 'vendas.usuarios_id = usuarios.idUsuarios', 'left');
-        $this->db->where('clientes_id', $cliente);
-        $this->db->limit($perpage,$start);
-        if($where){
-            $this->db->where($where);
-        }
-        
-        $query = $this->db->get();
-        
-        $result =  !$one  ? $query->result() : $query->row();
-        return $result;
-    }
-
-
     public function getOs($table,$fields,$where='',$perpage=0,$start=0,$one=false,$array='array',$cliente){
         
         $this->db->select($fields);

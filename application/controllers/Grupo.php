@@ -26,7 +26,7 @@ class Grupo extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vGrupo')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar o cadastro de Grupo.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         $this->load->library('table');
         $this->load->library('pagination');
@@ -64,7 +64,7 @@ class Grupo extends CI_Controller {
     function adicionar() {
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aGrupo')){
            $this->session->set_flashdata('error','Você não tem permissão para adicionar Grupo.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -98,7 +98,7 @@ class Grupo extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'eGrupo')){
            $this->session->set_flashdata('error','Você não tem permissão para editar Grupo.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -136,7 +136,7 @@ class Grupo extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vGrupo')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar Tipo de Pessoa Jurídica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['custom_error'] = '';
@@ -149,7 +149,7 @@ class Grupo extends CI_Controller {
             
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'dGrupo')){
            $this->session->set_flashdata('error','Você não tem permissão para excluir Tipo de Pessoa Jurídica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         

@@ -25,7 +25,7 @@ class Servicos extends CI_Controller {
         
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vServico')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar serviços.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('pagination');
@@ -67,7 +67,7 @@ class Servicos extends CI_Controller {
     function adicionar() {
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aServico')){
            $this->session->set_flashdata('error','Você não tem permissão para adicionar serviços.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -100,7 +100,7 @@ class Servicos extends CI_Controller {
     function editar() {
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'eServico')){
            $this->session->set_flashdata('error','Você não tem permissão para editar serviços.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         $this->load->library('form_validation');
         $this->data['custom_error'] = '';
@@ -135,7 +135,7 @@ class Servicos extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'dServico')){
            $this->session->set_flashdata('error','Você não tem permissão para excluir serviços.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
        
         

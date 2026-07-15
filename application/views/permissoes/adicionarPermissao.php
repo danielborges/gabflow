@@ -502,39 +502,6 @@
                                     </td>
                                  
                                 </tr>
-                                <tr><td colspan="4"></td></tr>
-                                
-                                <tr>
-
-                                    <td>
-                                        <label>
-                                            <input name="vVenda" class="marcar" type="checkbox" checked="checked" value="1" />
-                                            <span class="lbl"> Visualizar Venda</span>
-                                        </label>
-                                    </td>
-
-                                    <td>
-                                        <label>
-                                            <input name="aVenda" class="marcar" type="checkbox" value="1" />
-                                            <span class="lbl"> Adicionar Venda</span>
-                                        </label>
-                                    </td>
-
-                                    <td>
-                                        <label>
-                                            <input name="eVenda" class="marcar" type="checkbox" value="1" />
-                                            <span class="lbl"> Editar Venda</span>
-                                        </label>
-                                    </td>
-
-                                    <td>
-                                        <label>
-                                            <input name="dVenda" class="marcar" type="checkbox" value="1" />
-                                            <span class="lbl"> Excluir Venda</span>
-                                        </label>
-                                    </td>
-                                 
-                                </tr>
                                 
                                 <tr><td colspan="4"></td></tr>
 
@@ -640,12 +607,6 @@
 
                                 <tr>
 
-                                    <td>
-                                        <label>
-                                            <input name="rVenda" class="marcar" type="checkbox" value="1" />
-                                            <span class="lbl"> Relatório Venda</span>
-                                        </label>
-                                    </td>
 
                                     <td>
                                         <label>

@@ -27,7 +27,7 @@ class SituacaoSolicitacao extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vSituacaoSolicitacao')) {
            $this->session->set_flashdata('error','Você não tem permissão para visualizar o cadastro de Situação da Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         $this->load->library('table');
         $this->load->library('pagination');
@@ -65,7 +65,7 @@ class SituacaoSolicitacao extends CI_Controller {
     function adicionar() {
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aSituacaoSolicitacao')){
            $this->session->set_flashdata('error','Você não tem permissão para adicionar Situacao de Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -99,7 +99,7 @@ class SituacaoSolicitacao extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'eSituacaoSolicitacao')){
            $this->session->set_flashdata('error','Você não tem permissão para editar Situacao de Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -136,7 +136,7 @@ class SituacaoSolicitacao extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vSituacaoSolicitacao')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar Situacao de Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['custom_error'] = '';
@@ -151,7 +151,7 @@ class SituacaoSolicitacao extends CI_Controller {
             
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'dSituacaoSolicitacao')) {
            $this->session->set_flashdata('error','Você não tem permissão para excluir Situação da Solicitação.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         
         $id =  $this->input->post('id');

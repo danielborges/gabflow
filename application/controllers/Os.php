@@ -90,7 +90,7 @@ class Os extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aOs')){
            $this->session->set_flashdata('error','Você não tem permissão para adicionar O.S.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -191,7 +191,7 @@ class Os extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'eOs')){
            $this->session->set_flashdata('error','Você não tem permissão para editar O.S.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -255,7 +255,7 @@ class Os extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vOs')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar O.S.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['custom_error'] = '';
@@ -279,7 +279,7 @@ class Os extends CI_Controller {
         
                 if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vOs')){
                    $this->session->set_flashdata('error','Você não tem permissão para visualizar O.S.');
-                   redirect(base_url());
+                   redirect('gabinetevirtual');
                 }
         
                 $this->data['custom_error'] = '';
@@ -297,7 +297,7 @@ class Os extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'dOs')){
            $this->session->set_flashdata('error','Você não tem permissão para excluir O.S.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         
         $id =  $this->input->post('id');

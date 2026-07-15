@@ -524,40 +524,6 @@
                                  
                                 </tr>
                                 <tr><td colspan="4"></td></tr>
-                                
-                                <tr>
-
-                                    <td>
-                                        <label>
-                                            <input <?php if(isset($permissoes['vVenda'])){ if($permissoes['vVenda'] == '1'){echo 'checked';}}?> name="vVenda" class="marcar" type="checkbox" value="1" />
-                                            <span class="lbl"> Visualizar Venda</span>
-                                        </label>
-                                    </td>
-
-                                    <td>
-                                        <label>
-                                            <input <?php if(isset($permissoes['aVenda'])){ if($permissoes['aVenda'] == '1'){echo 'checked';}}?> name="aVenda" class="marcar" type="checkbox" value="1" />
-                                            <span class="lbl"> Adicionar Venda</span>
-                                        </label>
-                                    </td>
-
-                                    <td>
-                                        <label>
-                                            <input <?php if(isset($permissoes['eVenda'])){ if($permissoes['eVenda'] == '1'){echo 'checked';}}?> name="eVenda" class="marcar" type="checkbox" value="1" />
-                                            <span class="lbl"> Editar Venda</span>
-                                        </label>
-                                    </td>
-
-                                    <td>
-                                        <label>
-                                            <input <?php if(isset($permissoes['dVenda'])){ if($permissoes['dVenda'] == '1'){echo 'checked';}}?> name="dVenda" class="marcar" type="checkbox" value="1" />
-                                            <span class="lbl"> Excluir Venda</span>
-                                        </label>
-                                    </td>
-                                 
-                                </tr>
-                                
-                                <tr><td colspan="4"></td></tr>
 
                                 <tr>
 
@@ -698,12 +664,6 @@
 
                                 <tr><td colspan="4"></td></tr>
                                 <tr>
-                                    <td>
-                                        <label>
-                                            <input <?php if(isset($permissoes['rVenda'])){ if($permissoes['rVenda'] == '1'){echo 'checked';}}?> name="rVenda" class="marcar" type="checkbox" value="1" />
-                                            <span class="lbl"> Relatório Venda</span>
-                                        </label>
-                                    </td>
                                     <td>
                                         <label>
                                             <input <?php if(isset($permissoes['rFinanceiro'])){ if($permissoes['rFinanceiro'] == '1'){echo 'checked';}}?> name="rFinanceiro" class="marcar" type="checkbox" value="1" />

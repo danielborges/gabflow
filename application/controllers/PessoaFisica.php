@@ -22,11 +22,15 @@ class PessoaFisica extends CI_Controller {
 		$this->gerenciar();
 	}
 
+    private function nullableInt($value) {
+        return is_numeric($value) ? (int) $value : null;
+    }
+
 	function gerenciar() {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vPessoaFisica')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar Pessoas Fisica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         $this->load->library('table');
         $this->load->library('pagination');
@@ -65,7 +69,7 @@ class PessoaFisica extends CI_Controller {
     function adicionar() {
         if (!$this->permission->checkPermission($this->session->userdata('permissao'),'aPessoaFisica')) {
            $this->session->set_flashdata('error','Você não tem permissão para adicionar Pessoas Fisica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -83,10 +87,10 @@ class PessoaFisica extends CI_Controller {
                 'titulo_eleitor' => set_value('titulo_eleitor'),
                 'dt_nascimento' => set_value('dt_nascimento'),
                 'tel_residencial' => set_value('tel_residencial'),
-                'tel_celular' => set_value('tel_celular'),
-                'tel_comercial' => set_value('tel_comercial'),
-                'tel_outro' => set_value('tel_outro'),
-                'whatsapp' => set_value('whatsapp'),
+                'tel_celular' => '',
+                'tel_comercial' => '',
+                'tel_outro' => '',
+                'whatsapp' => $this->input->post('whatsapp') ? 'Sim' : '',
                 'email_principal' => set_value('email_principal'),
                 'email_alternativo' => set_value('email_alternativo'),                
                 'profile_fb' => set_value('profile_fb'),
@@ -95,10 +99,10 @@ class PessoaFisica extends CI_Controller {
                 'end_bairro' => set_value('end_bairro'),
                 'end_cidade' => set_value('end_cidade'),
                 'end_estado' => set_value('end_estado'),
-                'id_bairro' => set_value('id_bairro'),
+                'id_bairro' => $this->nullableInt(set_value('id_bairro')),
                 'end_cep' => set_value('end_cep'),
                 'ocupacao_atual' => set_value('ocupacao_atual'),
-                'id_profissao' => set_value('id_profissao'),
+                'id_profissao' => $this->nullableInt(set_value('id_profissao')),
                 'obs' => set_value('obs'),
                 'contato_preferencial' => set_value('contato_preferencial'),
                 'dt_insercao' => date('Y-m-d')
@@ -128,7 +132,7 @@ class PessoaFisica extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'ePessoaFisica')) {
            $this->session->set_flashdata('error','Você não tem permissão para editar Pessoa Fisica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -146,10 +150,10 @@ class PessoaFisica extends CI_Controller {
                 'cpf' => $this->input->post('cpf'),
                 'titulo_eleitor' => $this->input->post('titulo_eleitor'), 
                 'tel_residencial' => $this->input->post('tel_residencial'),
-                'tel_celular' => $this->input->post('tel_celular'),
-                'tel_comercial' => $this->input->post('tel_comercial'),
-                'tel_outro' => $this->input->post('tel_outro'),
-                'whatsapp' => $this->input->post('whatsapp'),
+                'tel_celular' => '',
+                'tel_comercial' => '',
+                'tel_outro' => '',
+                'whatsapp' => $this->input->post('whatsapp') ? 'Sim' : '',
                 'obs' => $this->input->post('obs'),
                 'email_principal' => $this->input->post('email_principal'),
                 'email_alternativo' => $this->input->post('email_alternativo'),
@@ -190,7 +194,7 @@ class PessoaFisica extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vPessoaFisica')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar Pessoa Fisica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['custom_error'] = '';
@@ -204,7 +208,7 @@ class PessoaFisica extends CI_Controller {
        
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'dPessoaFisica')) {
            $this->session->set_flashdata('error','Você não tem permissão para excluir Pessoa Fisica .');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         
         $id =  $this->input->post('id');

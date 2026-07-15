@@ -22,8 +22,8 @@
                        </div>
                   <?php }?>
                 
-                <div class="control-group normal_text"> 
-                  <h3><img src="<?php echo base_url()?>assets/img/logo_01.png" alt="Logo" /></h3>
+                <div class="control-group normal_text login-brand">
+                  <h3><img src="<?php echo base_url()?>assets/img/logo_01.png" alt="GabFlow" /></h3>
                 </div>
 
                 <div class="control-group">

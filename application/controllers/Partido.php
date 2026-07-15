@@ -26,7 +26,7 @@ class Partido extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vPartido')) {
            $this->session->set_flashdata('error','Você não tem permissão para visualizar o cadastro de Partidos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('table');
@@ -64,7 +64,7 @@ class Partido extends CI_Controller {
     function adicionar() {
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aPartido')) {
            $this->session->set_flashdata('error','Você não tem permissão para adicionar Partidos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -100,7 +100,7 @@ class Partido extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'ePartido')){
            $this->session->set_flashdata('error','Você não tem permissão para editar Partido.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -138,7 +138,7 @@ class Partido extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vPartido')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar Partido.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['custom_error'] = '';
@@ -151,7 +151,7 @@ class Partido extends CI_Controller {
             
         if (!$this->permission->checkPermission($this->session->userdata('permissao'),'dPartido')) {
            $this->session->set_flashdata('error','Você não tem permissão para excluir Partido.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         
         $id =  $this->input->post('id');

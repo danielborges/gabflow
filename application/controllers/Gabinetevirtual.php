@@ -135,7 +135,7 @@ class GabineteVirtual extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'cBackup')){
            $this->session->set_flashdata('error','Você não tem permissão para efetuar backup.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }      
         
         $this->load->dbutil();
@@ -163,7 +163,7 @@ class GabineteVirtual extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'cEmitente')){
            $this->session->set_flashdata('error','Você não tem permissão para configurar emitente.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $data['menuConfiguracoes'] = 'Configuracoes';
@@ -181,7 +181,7 @@ class GabineteVirtual extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'cEmitente')){
            $this->session->set_flashdata('error','Você não tem permissão para configurar emitente.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('upload');
@@ -222,7 +222,7 @@ class GabineteVirtual extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'cEmitente')){
            $this->session->set_flashdata('error','Você não tem permissão para configurar emitente.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -281,7 +281,7 @@ class GabineteVirtual extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'cEmitente')){
            $this->session->set_flashdata('error','Você não tem permissão para configurar emitente.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -341,7 +341,7 @@ class GabineteVirtual extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'cEmitente')){
            $this->session->set_flashdata('error','Você não tem permissão para configurar emitente.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $id = $this->input->post('id');

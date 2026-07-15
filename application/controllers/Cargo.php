@@ -26,7 +26,7 @@ class Cargo extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vCargo')) {
            $this->session->set_flashdata('error','Você não tem permissão para visualizar o cadastro de Cargo.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         $this->load->library('table');
         $this->load->library('pagination');        
@@ -63,7 +63,7 @@ class Cargo extends CI_Controller {
     function adicionar() {
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aCargo')){
            $this->session->set_flashdata('error','Você não tem permissão para adicionar Cargo.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -97,7 +97,7 @@ class Cargo extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'eCargo')){
            $this->session->set_flashdata('error','Você não tem permissão para editar Cargo.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -135,7 +135,7 @@ class Cargo extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vCargo')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar Tipo de Pessoa Jurídica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['custom_error'] = '';
@@ -150,7 +150,7 @@ class Cargo extends CI_Controller {
             
         if (!$this->permission->checkPermission($this->session->userdata('permissao'),'dCargo')) {
            $this->session->set_flashdata('error','Você não tem permissão para excluir Tipo de Pessoa Jurídica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         
         $id =  $this->input->post('id');

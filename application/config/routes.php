@@ -38,7 +38,9 @@
 |
 */
 
-$route['default_controller'] = "gabinetevirtual";
+$route['default_controller'] = "landing";
+$route['planos'] = "landing/planos";
+$route['cadastro'] = "landing/cadastro";
 $route['404_override'] = '';
 
 

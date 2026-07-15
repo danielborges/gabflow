@@ -26,7 +26,7 @@ class PessoaJuridica extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vPessoaJuridica')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar Pessoa Jurídica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         $this->load->library('table');
         $this->load->library('pagination');
@@ -68,7 +68,7 @@ class PessoaJuridica extends CI_Controller {
     function adicionar() {
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'aPessoaJuridica')){
            $this->session->set_flashdata('error','Você não tem permissão para adicionar Pessoa Juridica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -124,7 +124,7 @@ class PessoaJuridica extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'ePessoaJuridica')) {
            $this->session->set_flashdata('error','Você não tem permissão para editar Pessoa Jurídica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->load->library('form_validation');
@@ -181,7 +181,7 @@ class PessoaJuridica extends CI_Controller {
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'vPessoaJuridica')){
            $this->session->set_flashdata('error','Você não tem permissão para visualizar Pessoa Jurídica.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['custom_error'] = '';
@@ -198,7 +198,7 @@ class PessoaJuridica extends CI_Controller {
        
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'dPessoaJuridica')) {
            $this->session->set_flashdata('error','Você não tem permissão para excluir Pessoa Jurídica .');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         
         $id =  $this->input->post('id');

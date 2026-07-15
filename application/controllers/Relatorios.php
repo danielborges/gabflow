@@ -29,7 +29,7 @@ class Relatorios extends CI_Controller{
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rCliente')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de clientes.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         
         $this->data['view'] = 'relatorios/rel_clientes';
@@ -40,7 +40,7 @@ class Relatorios extends CI_Controller{
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rPessoaFisica')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de Pessoas Físicas.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         
         $this->data['view'] = 'relatorios/rel_pessoasfisicas';
@@ -50,7 +50,7 @@ class Relatorios extends CI_Controller{
     public function produtos(){
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rProduto')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de produtos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         $this->data['view'] = 'relatorios/rel_produtos';
        	$this->load->view('tema/topo',$this->data);
@@ -60,7 +60,7 @@ class Relatorios extends CI_Controller{
     public function clientesCustom(){
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rCliente')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de clientes.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $dataInicial = $this->input->get('dataInicial');
@@ -78,7 +78,7 @@ class Relatorios extends CI_Controller{
     public function clientesRapid(){
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rCliente')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de clientes.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $data['clientes'] = $this->Relatorios_model->clientesRapid();
@@ -93,7 +93,7 @@ class Relatorios extends CI_Controller{
     public function pessoasFisicasRapid(){
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rPessoaFisica')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de pessoas físicas.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $data['pessoasfisicas'] = $this->Relatorios_model->pessoasfisicasRapid();
@@ -108,7 +108,7 @@ class Relatorios extends CI_Controller{
     public function pessoasFisicasCustom(){
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rPessoaFisica')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de pessoas físicas.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $dataInicial = $this->input->get('dataInicial');
@@ -126,7 +126,7 @@ class Relatorios extends CI_Controller{
     public function produtosRapid(){
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rProduto')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de produtos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $data['produtos'] = $this->Relatorios_model->produtosRapid();
@@ -140,7 +140,7 @@ class Relatorios extends CI_Controller{
     public function produtosRapidMin(){
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rProduto')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de produtos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $data['produtos'] = $this->Relatorios_model->produtosRapidMin();
@@ -154,7 +154,7 @@ class Relatorios extends CI_Controller{
     public function produtosCustom(){
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rProduto')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de produtos.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $precoInicial = $this->input->get('precoInicial');
@@ -173,7 +173,7 @@ class Relatorios extends CI_Controller{
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rServico')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de serviços.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         $this->data['view'] = 'relatorios/rel_servicos';
        	$this->load->view('tema/topo',$this->data);
@@ -184,7 +184,7 @@ class Relatorios extends CI_Controller{
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rServico')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de serviços.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $precoInicial = $this->input->get('precoInicial');
@@ -199,7 +199,7 @@ class Relatorios extends CI_Controller{
     public function servicosRapid(){
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rServico')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de serviços.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $data['servicos'] = $this->Relatorios_model->servicosRapid();
@@ -213,7 +213,7 @@ class Relatorios extends CI_Controller{
     public function os(){
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rOs')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de OS.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         $this->data['view'] = 'relatorios/rel_os';
        	$this->load->view('tema/topo',$this->data);
@@ -222,7 +222,7 @@ class Relatorios extends CI_Controller{
     public function osRapid(){
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rOs')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de OS.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $data['os'] = $this->Relatorios_model->osRapid();
@@ -236,7 +236,7 @@ class Relatorios extends CI_Controller{
     public function osCustom(){
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rOs')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de OS.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
         
         $dataInicial = $this->input->get('dataInicial');
@@ -275,7 +275,7 @@ class Relatorios extends CI_Controller{
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rFinanceiro')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios financeiros.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $this->data['view'] = 'relatorios/rel_financeiro';
@@ -287,7 +287,7 @@ class Relatorios extends CI_Controller{
     public function financeiroRapid(){
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rFinanceiro')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios financeiros.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $data['lancamentos'] = $this->Relatorios_model->financeiroRapid();
@@ -302,7 +302,7 @@ class Relatorios extends CI_Controller{
 
         if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rFinanceiro')){
            $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios financeiros.');
-           redirect(base_url());
+           redirect('gabinetevirtual');
         }
 
         $dataInicial = $this->input->get('dataInicial');
@@ -315,47 +315,5 @@ class Relatorios extends CI_Controller{
         //$this->load->view('relatorios/imprimir/imprimirFinanceiro', $data);
         $html = $this->load->view('relatorios/imprimir/imprimirFinanceiro', $data, true);
         pdf_create($html, 'relatorio_financeiro' . date('d/m/y'), TRUE);
-    }
-
-
-
-    public function vendas(){
-        if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rVenda')){
-           $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de vendas.');
-           redirect(base_url());
-        }
-
-        $this->data['view'] = 'relatorios/rel_vendas';
-        $this->load->view('tema/topo',$this->data);
-    }
-
-    public function vendasRapid(){
-        if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rVenda')){
-           $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de vendas.');
-           redirect(base_url());
-        }
-        $data['vendas'] = $this->Relatorios_model->vendasRapid();
-
-        $this->load->helper('mpdf');
-        //$this->load->view('relatorios/imprimir/imprimirOs', $data);
-        $html = $this->load->view('relatorios/imprimir/imprimirVendas', $data, true);
-        pdf_create($html, 'relatorio_vendas' . date('d/m/y'), TRUE);
-    }
-
-    public function vendasCustom(){
-        if(!$this->permission->checkPermission($this->session->userdata('permissao'),'rVenda')){
-           $this->session->set_flashdata('error','Você não tem permissão para gerar relatórios de vendas.');
-           redirect(base_url());
-        }
-        $dataInicial = $this->input->get('dataInicial');
-        $dataFinal = $this->input->get('dataFinal');
-        $cliente = $this->input->get('cliente');
-        $responsavel = $this->input->get('responsavel');
-
-        $data['vendas'] = $this->Relatorios_model->vendasCustom($dataInicial,$dataFinal,$cliente,$responsavel);
-        $this->load->helper('mpdf');
-        //$this->load->view('relatorios/imprimir/imprimirOs', $data);
-        $html = $this->load->view('relatorios/imprimir/imprimirVendas', $data, true);
-        pdf_create($html, 'relatorio_vendas' . date('d/m/y'), TRUE);
     }
 }
